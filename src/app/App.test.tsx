@@ -33,7 +33,7 @@ describe('App', () => {
 
     expect(screen.getByRole('heading', { name: 'Navidad' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /juegos de navidad/i })).toBeInTheDocument()
-    expect(screen.getByText(/muy pronto añadiremos nuevos juegos/i)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /el trineo de las sumas/i })).toBeInTheDocument()
     expect(window.location.hash).toBe('#/christmas-games')
 
     fireEvent.click(screen.getByRole('button', { name: /temáticas/i }))
