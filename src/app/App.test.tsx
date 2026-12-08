@@ -13,10 +13,9 @@ describe('App', () => {
 
     expect(screen.getByRole('img', { name: /juegos interactivos/i })).toHaveAttribute('src', 'logo.png')
     expect(screen.getByRole('heading', { name: /¿a qué quieres jugar hoy/i })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /dinosaurios.*9 juegos para contar, leer y clasificar.*ver 9 juegos/i })).toContainElement(
-      screen.getAllByAltText('')[0],
-    )
-    expect(screen.getAllByAltText('')[0]).toHaveAttribute('src', 'logo_dinosaurios_no_texto.png')
+    expect(screen.getByRole('button', { name: /navidad.*ver juegos/i })).toBeInTheDocument()
+    const dinosaurButton = screen.getByRole('button', { name: /dinosaurios.*9 juegos para contar, leer y clasificar.*ver 9 juegos/i })
+    expect(dinosaurButton.querySelector('img')).toHaveAttribute('src', 'logo_dinosaurios_no_texto.png')
     expect(screen.getByRole('button', { name: /amistad.*un juego para aprender a convivir.*jugar ahora/i })).toContainElement(
       screen.getAllByAltText('')[1],
     )
@@ -25,6 +24,22 @@ describe('App', () => {
     expect(screen.getByText('AMISTAD')).toBeInTheDocument()
     expect(screen.getByText('9 juegos para contar, leer y clasificar')).toBeInTheDocument()
     expect(screen.getByText('Un juego para aprender a convivir')).toBeInTheDocument()
+  })
+
+  it('opens the Christmas game list and returns to the themes', () => {
+    render(<App />)
+
+    fireEvent.click(screen.getByRole('button', { name: /navidad/i }))
+
+    expect(screen.getByRole('heading', { name: 'Navidad' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: /juegos de navidad/i })).toBeInTheDocument()
+    expect(screen.getByText(/muy pronto añadiremos nuevos juegos/i)).toBeInTheDocument()
+    expect(window.location.hash).toBe('#/christmas-games')
+
+    fireEvent.click(screen.getByRole('button', { name: /temáticas/i }))
+
+    expect(screen.getByRole('heading', { name: /¿a qué quieres jugar hoy/i })).toBeInTheDocument()
+    expect(window.location.hash).toBe('')
   })
 
   it('opens the dinosaur game list before starting its game', () => {

@@ -1,9 +1,12 @@
+import { TreePine } from 'lucide-react'
+
 interface GameMenuProps {
+  onOpenChristmasGames: () => void
   onOpenDinosaurGames: () => void
   onStartFriendshipSignals: () => void
 }
 
-export function GameMenu({ onOpenDinosaurGames, onStartFriendshipSignals }: GameMenuProps) {
+export function GameMenu({ onOpenChristmasGames, onOpenDinosaurGames, onStartFriendshipSignals }: GameMenuProps) {
   return (
     <main className="game-menu">
       <header className="game-menu-header">
@@ -13,6 +16,14 @@ export function GameMenu({ onOpenDinosaurGames, onStartFriendshipSignals }: Game
         <h2>¿A qué quieres jugar hoy?</h2>
       </header>
       <section className="theme-menu-list" aria-label="Temáticas disponibles">
+        <button className="theme-menu-card christmas-theme-card" onClick={onOpenChristmasGames}>
+          <TreePine aria-hidden="true" className="christmas-theme-icon" strokeWidth={2.5} />
+          <span>
+            <strong>NAVIDAD</strong>
+            <small>Juegos para aprender y disfrutar durante la Navidad</small>
+            <em>Ver juegos</em>
+          </span>
+        </button>
         <button className="theme-menu-card dinosaur-theme-card" onClick={onOpenDinosaurGames}>
           <img src="logo_dinosaurios_no_texto.png" alt="" />
           <span>
