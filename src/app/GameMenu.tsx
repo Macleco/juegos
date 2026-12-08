@@ -15,7 +15,7 @@ export function GameMenu({ onOpenChristmasGames, onOpenDinosaurGames, onStartFri
       </header>
       <section className="theme-menu-list" aria-label="Temáticas disponibles">
         <button className="theme-menu-card christmas-theme-card" onClick={onOpenChristmasGames}>
-          <img className="christmas-theme-icon" src="logo_navidad.png" alt="" />
+          <img className="christmas-theme-icon" src="logo_navidad.webp" alt="" />
           <span>
             <strong>NAVIDAD</strong>
             <small>Juegos para aprender y disfrutar durante la Navidad</small>

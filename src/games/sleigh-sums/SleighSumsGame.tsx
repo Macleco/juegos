@@ -26,7 +26,7 @@ function SleighDrop({ children, loaded, total }: { children: ReactNode; loaded: 
   const rows = Math.ceil(total / 5)
   return <section ref={setNodeRef} className={`sleigh-drop ${isOver ? 'over' : ''}`} aria-label={`Trineo con ${total} regalos`}> 
     <div className="sleigh-scene">
-      <img className="sleigh-base" src="christmas/sleigh-open-platform.png" alt="Trineo vacío de Papá Noel" />
+      <img className="sleigh-base" src="christmas/sleigh-open-platform.webp" alt="Trineo vacío de Papá Noel" />
       <div className={`sleigh-gifts gifts-${rows}`} aria-hidden="true">{children}</div>
     </div>
     <span className="sleigh-count">{total} regalos</span>
@@ -84,10 +84,10 @@ export function SleighSumsGame({ onHome = () => {}, onChristmasGames = () => {},
     }, CORRECT_FEEDBACK_DURATION)
   }
 
-  if (!started) return <main className="sleigh-cover" style={{ backgroundImage: 'url(christmas/workshop-snow.png)' }}>
+  if (!started) return <main className="sleigh-cover" style={{ backgroundImage: 'url(christmas/workshop-snow.webp)' }}>
     <button className="menu-back-button" onClick={onChristmasGames}>← Navidad</button>
     <section className="sleigh-cover-content" aria-labelledby="sleigh-game-title">
-      <img className="sleigh-cover-santa" src="christmas/santa-sleigh.png" alt="Papá Noel con su trineo" />
+      <img className="sleigh-cover-santa" src="christmas/santa-sleigh.webp" alt="Papá Noel con su trineo" />
       <div className="sleigh-cover-copy"><h1 id="sleigh-game-title">El trineo de las sumas</h1><p>¡Ayuda a Papá Noel a cargar los regalos y resuelve las sumas!</p></div>
       <div className="sleigh-level-picker" role="group" aria-label="Elige un nivel">
         {(Object.keys(LEVEL_COPY) as SleighLevel[]).map((item) => <button key={item} className={level === item ? 'selected' : ''} onClick={() => setLevel(item)}><strong>{LEVEL_COPY[item].title}</strong><small>{LEVEL_COPY[item].detail}</small></button>)}
@@ -99,7 +99,7 @@ export function SleighSumsGame({ onHome = () => {}, onChristmasGames = () => {},
   const loadedTotal = state.round.initialGifts + state.loadedGifts
   const allGifts = Array.from({ length: loadedTotal })
   const readyToAnswer = state.loadedGifts === state.round.giftsToAdd
-  return <main className="game-shell sleigh-sums-game" style={{ backgroundImage: 'url(christmas/workshop-snow.png)' }}>
+  return <main className="game-shell sleigh-sums-game" style={{ backgroundImage: 'url(christmas/workshop-snow.webp)' }}>
     <GameHeader title="El trineo de las sumas" onHome={onHome} onDinosaurGames={onChristmasGames} navigationLabel="Juegos de Navidad" onRestart={() => start()} onSettings={() => setSettings(true)} />
     <p className="sleigh-progress">Reto {roundIndex} de {ROUNDS_PER_GAME} · Nivel {LEVEL_COPY[level].title.toLowerCase()}</p>
     <DndContext sensors={sensors} onDragEnd={({ over }) => { if (over?.id === 'sleigh') addGift() }}>

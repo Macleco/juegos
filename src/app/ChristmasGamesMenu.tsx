@@ -13,7 +13,7 @@ export function ChristmasGamesMenu({ onBack, onStartSleighSums }: ChristmasGames
       </header>
       <section className="dinosaur-games-list christmas-games-list" aria-label="Juegos de Navidad">
         <button className="game-menu-card dinosaur-game-card" onClick={onStartSleighSums}>
-          <img src="logo_trineo_sumas.png" alt="" />
+          <img src="logo_trineo_sumas.webp" alt="" />
           <span><strong>El trineo de las sumas</strong><small>Ayuda a Papá Noel a cargar regalos y practica las sumas.</small></span>
         </button>
       </section>

@@ -14,7 +14,7 @@ describe('App', () => {
     expect(screen.getByRole('img', { name: /juegos interactivos/i })).toHaveAttribute('src', 'logo.png')
     expect(screen.getByRole('heading', { name: /¿a qué quieres jugar hoy/i })).toBeInTheDocument()
     const christmasButton = screen.getByRole('button', { name: /navidad.*ver juegos/i })
-    expect(christmasButton.querySelector('img')).toHaveAttribute('src', 'logo_navidad.png')
+    expect(christmasButton.querySelector('img')).toHaveAttribute('src', 'logo_navidad.webp')
     const dinosaurButton = screen.getByRole('button', { name: /dinosaurios.*9 juegos para contar, leer y clasificar.*ver 9 juegos/i })
     expect(dinosaurButton.querySelector('img')).toHaveAttribute('src', 'logo_dinosaurios_no_texto.png')
     const friendshipButton = screen.getByRole('button', { name: /amistad.*un juego para aprender a convivir.*jugar ahora/i })
@@ -33,7 +33,7 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: 'Navidad' })).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: /elige un juego/i })).toBeInTheDocument()
     const sleighSumsButton = screen.getByRole('button', { name: /el trineo de las sumas/i })
-    expect(sleighSumsButton.querySelector('img')).toHaveAttribute('src', 'logo_trineo_sumas.png')
+    expect(sleighSumsButton.querySelector('img')).toHaveAttribute('src', 'logo_trineo_sumas.webp')
     expect(window.location.hash).toBe('#/christmas-games')
 
     fireEvent.click(screen.getByRole('button', { name: /temáticas/i }))
