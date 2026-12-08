@@ -188,3 +188,10 @@ button { cursor: pointer; } .game-shell { min-height: 100vh; padding: 2.1vh 4vw;
 
 .sleigh-drop { background:#fffdf870; }
 @media(max-height:800px) and (min-width:801px){.sizes-dinosaur-area{border-width:4px;border-radius:30px;padding:.5rem 1rem}.size-slot{min-height:115px;border-width:4px}.size-slots{min-height:115px}.sizes-game-content{gap:.7vh}}
+
+/* Navidad usa la misma jerarquía visual que Dinosaurios. */
+.christmas-theme-card { border-color:#8ed1ee; background:#fffdf8; box-shadow:0 10px 0 #8ed1ee,0 18px 30px #123d5620; }
+.christmas-theme-icon { padding:0; color:inherit; object-fit:contain; background:#e7f6e7; }
+.christmas-theme-card em { background:#e5f5ff; box-shadow:0 3px 0 #a7d8ff; }
+.christmas-games-menu { background:linear-gradient(145deg,#fffaf0,#e7f6ff); }
+.christmas-games-list { width:min(100%,380px); grid-template-columns:minmax(0,1fr); }
