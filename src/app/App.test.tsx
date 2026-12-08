@@ -13,13 +13,12 @@ describe('App', () => {
 
     expect(screen.getByRole('img', { name: /juegos interactivos/i })).toHaveAttribute('src', 'logo.png')
     expect(screen.getByRole('heading', { name: /¿a qué quieres jugar hoy/i })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /navidad.*ver juegos/i })).toBeInTheDocument()
+    const christmasButton = screen.getByRole('button', { name: /navidad.*ver juegos/i })
+    expect(christmasButton.querySelector('img')).toHaveAttribute('src', 'logo_navidad.png')
     const dinosaurButton = screen.getByRole('button', { name: /dinosaurios.*9 juegos para contar, leer y clasificar.*ver 9 juegos/i })
     expect(dinosaurButton.querySelector('img')).toHaveAttribute('src', 'logo_dinosaurios_no_texto.png')
-    expect(screen.getByRole('button', { name: /amistad.*un juego para aprender a convivir.*jugar ahora/i })).toContainElement(
-      screen.getAllByAltText('')[1],
-    )
-    expect(screen.getAllByAltText('')[1]).toHaveAttribute('src', 'amistad_no_texto.png')
+    const friendshipButton = screen.getByRole('button', { name: /amistad.*un juego para aprender a convivir.*jugar ahora/i })
+    expect(friendshipButton.querySelector('img')).toHaveAttribute('src', 'amistad_no_texto.png')
     expect(screen.getByText('DINOSAURIOS')).toBeInTheDocument()
     expect(screen.getByText('AMISTAD')).toBeInTheDocument()
     expect(screen.getByText('9 juegos para contar, leer y clasificar')).toBeInTheDocument()

@@ -1,5 +1,3 @@
-import { TreePine } from 'lucide-react'
-
 interface GameMenuProps {
   onOpenChristmasGames: () => void
   onOpenDinosaurGames: () => void
@@ -17,7 +15,7 @@ export function GameMenu({ onOpenChristmasGames, onOpenDinosaurGames, onStartFri
       </header>
       <section className="theme-menu-list" aria-label="Temáticas disponibles">
         <button className="theme-menu-card christmas-theme-card" onClick={onOpenChristmasGames}>
-          <TreePine aria-hidden="true" className="christmas-theme-icon" strokeWidth={2.5} />
+          <img className="christmas-theme-icon" src="logo_navidad.png" alt="" />
           <span>
             <strong>NAVIDAD</strong>
             <small>Juegos para aprender y disfrutar durante la Navidad</small>
