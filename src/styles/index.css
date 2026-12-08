@@ -179,10 +179,10 @@ button { cursor: pointer; } .game-shell { min-height: 100vh; padding: 2.1vh 4vw;
 @media(max-width:800px){.dinosaur-sizes-game{height:auto;overflow:auto;grid-template-rows:auto auto}.sizes-game-content{min-height:700px;padding-bottom:1rem}.sizes-dinosaur-area{min-height:250px}.size-slots{min-height:155px;overflow-x:auto;padding-bottom:.5rem}.size-slot{min-width:105px;min-height:145px;border-width:4px}}
 
 .sleigh-base { width:min(88%,850px); max-height:43vh; object-fit:contain; }
-.sleigh-drop .sleigh-base { position:absolute; bottom:12%; width:min(88%,850px); max-height:none; }
-.sleigh-gifts { left:20%; width:60%; display:flex; flex-wrap:wrap; justify-content:center; align-content:flex-end; align-items:flex-end; gap:0; }
-.sleigh-gifts.gifts-1 { top:47%; height:16%; }.sleigh-gifts.gifts-2 { top:35%; height:28%; }.sleigh-gifts.gifts-3 { top:20%; height:43%; }
-.sleigh-gifts.gifts-1 .gift-box { scale:2.4; }.sleigh-gifts.gifts-2 .gift-box { scale:1.8; }.sleigh-gifts.gifts-3 .gift-box { scale:1.35; }
+.sleigh-scene { position:relative; width:min(88%,850px); }.sleigh-drop .sleigh-base { width:100%; max-height:none; display:block; }
+.sleigh-gifts { position:absolute; left:18%; bottom:47%; width:64%; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); place-items:end center; }
+.sleigh-gifts.gifts-1 { height:clamp(82px,10vw,116px); }.sleigh-gifts.gifts-2 { height:clamp(132px,16vw,186px); }.sleigh-gifts.gifts-3 { height:clamp(180px,22vw,256px); }
+.sleigh-gifts .gift-box { width:78%; height:78%; scale:1; }
 .gift-box { flex:0 0 20%; width:20%; height:33.333%; object-fit:contain; scale:1.6; }
-@media(max-width:800px){.sleigh-base{width:96%;max-height:250px}.sleigh-drop .sleigh-base{width:96%;max-height:none;bottom:16%}.sleigh-gifts{left:20%;width:60%}.sleigh-gifts.gifts-1{top:47%;height:16%}.sleigh-gifts.gifts-2{top:35%;height:28%}.sleigh-gifts.gifts-3{top:20%;height:43%}}
+@media(max-width:800px){.sleigh-base{width:96%;max-height:250px}.sleigh-scene{width:96%}.sleigh-gifts{left:18%;width:64%;bottom:47%}.sleigh-gifts.gifts-1{height:clamp(60px,19vw,90px)}.sleigh-gifts.gifts-2{height:clamp(96px,29vw,140px)}.sleigh-gifts.gifts-3{height:clamp(132px,40vw,190px)}}
 @media(max-height:800px) and (min-width:801px){.sizes-dinosaur-area{border-width:4px;border-radius:30px;padding:.5rem 1rem}.size-slot{min-height:115px;border-width:4px}.size-slots{min-height:115px}.sizes-game-content{gap:.7vh}}
