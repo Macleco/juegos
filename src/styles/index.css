@@ -185,4 +185,6 @@ button { cursor: pointer; } .game-shell { min-height: 100vh; padding: 2.1vh 4vw;
 .sleigh-gifts .gift-box { width:78%; height:78%; scale:1; }
 .gift-box { flex:0 0 20%; width:20%; height:33.333%; object-fit:contain; scale:1.6; }
 @media(max-width:800px){.sleigh-base{width:96%;max-height:250px}.sleigh-scene{width:96%}.sleigh-gifts{left:18%;width:64%;bottom:47%}.sleigh-gifts.gifts-1{height:clamp(60px,19vw,90px)}.sleigh-gifts.gifts-2{height:clamp(96px,29vw,140px)}.sleigh-gifts.gifts-3{height:clamp(132px,40vw,190px)}}
+
+.sleigh-drop { background:#fffdf870; }
 @media(max-height:800px) and (min-width:801px){.sizes-dinosaur-area{border-width:4px;border-radius:30px;padding:.5rem 1rem}.size-slot{min-height:115px;border-width:4px}.size-slots{min-height:115px}.sizes-game-content{gap:.7vh}}
