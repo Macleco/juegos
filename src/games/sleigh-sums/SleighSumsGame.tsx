@@ -24,12 +24,11 @@ function GiftButton({ onLoad, disabled }: { onLoad: () => void; disabled: boolea
 function SleighDrop({ children, loaded, total }: { children: ReactNode; loaded: number; total: number }) {
   const { setNodeRef, isOver } = useDroppable({ id: 'sleigh' })
   const rows = Math.ceil(total / 5)
-  return <section ref={setNodeRef} className={`sleigh-drop ${isOver ? 'over' : ''}`} aria-label={`Trineo con ${total} regalos`}> 
+  return <section ref={setNodeRef} className={`sleigh-drop ${isOver ? 'over' : ''}`} aria-label="Trineo"> 
     <div className="sleigh-scene">
       <img className="sleigh-base" src="christmas/sleigh-open-platform.webp" alt="Trineo vacío de Papá Noel" />
       <div className={`sleigh-gifts gifts-${rows}`} aria-hidden="true">{children}</div>
     </div>
-    <span className="sleigh-count">{total} regalos</span>
     {loaded > 0 && <span className="sr-only">Has añadido {loaded} regalos</span>}
   </section>
 }
