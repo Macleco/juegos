@@ -16,7 +16,31 @@ const LEVEL_COPY: Record<SleighLevel, { title: string; detail: string }> = {
 
 function GiftButton({ onLoad, disabled }: { onLoad: () => void; disabled: boolean }) {
   const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({ id: 'warehouse-gift', disabled })
-  return <button ref={setNodeRef} className={`sleigh-gift warehouse-gift ${isDragging ? 'dragging' : ''}`} style={transform ? { transform: `translate3d(${transform.x}px, ${transform.y}px, 0)` } : undefined} onClick={onLoad} disabled={disabled} aria-label="Añadir un regalo al trineo" {...listeners} {...attributes}>
+  const touch = useRef<{ id: number; x: number; y: number; moved: boolean } | null>(null)
+  const ignoreClick = useRef(false)
+  return <button ref={setNodeRef} className={`sleigh-gift warehouse-gift ${isDragging ? 'dragging' : ''}`} style={transform ? { transform: `translate3d(${transform.x}px, ${transform.y}px, 0)` } : undefined} disabled={disabled} aria-label="Añadir un regalo al trineo" {...listeners} {...attributes}
+    onPointerDownCapture={(event) => {
+      ignoreClick.current = false
+      if (event.pointerType === 'touch' || event.pointerType === 'pen') touch.current = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false }
+    }}
+    onPointerMove={(event) => {
+      const start = touch.current
+      if (start && start.id === event.pointerId && Math.hypot(event.clientX - start.x, event.clientY - start.y) > 8) start.moved = true
+    }}
+    onPointerUp={(event) => {
+      const start = touch.current
+      touch.current = null
+      if (start && start.id === event.pointerId && !start.moved && Math.hypot(event.clientX - start.x, event.clientY - start.y) <= 8 && !isDragging) {
+        ignoreClick.current = true
+        onLoad()
+      }
+    }}
+    onPointerCancel={() => { touch.current = null }}
+    onClick={(event) => {
+      if (ignoreClick.current && event.detail !== 0) { ignoreClick.current = false; return }
+      ignoreClick.current = false
+      onLoad()
+    }}>
     <img src="christmas/gift-green.svg" alt="" />
   </button>
 }
@@ -26,8 +50,8 @@ function SleighDrop({ children, loaded, total }: { children: ReactNode; loaded: 
   const rows = Math.ceil(total / 5)
   return <section ref={setNodeRef} className={`sleigh-drop ${isOver ? 'over' : ''}`} aria-label="Trineo"> 
     <div className="sleigh-scene">
-      <img className="sleigh-base" src="christmas/sleigh-open-platform.webp" alt="Trineo vacío de Papá Noel" />
-      <div className={`sleigh-gifts gifts-${rows}`} aria-hidden="true">{children}</div>
+      <img className="sleigh-base" src="christmas/sleigh-open-platform.webp" alt="" />
+      <div className={`sleigh-gifts gifts-${rows}`}>{children}</div>
     </div>
     {loaded > 0 && <span className="sr-only">Has añadido {loaded} regalos</span>}
   </section>
@@ -90,12 +114,12 @@ export function SleighSumsGame({ onHome = () => {}, onChristmasGames = () => {},
     <p className="sleigh-progress">Reto {roundIndex} de {ROUNDS_PER_GAME} · Nivel {LEVEL_COPY[level].title.toLowerCase()}</p>
     <DndContext sensors={sensors} onDragEnd={({ over }) => { if (over?.id === 'sleigh') addGift() }}>
       <section className="sleigh-workspace" aria-label="Cargar regalos en el trineo">
-        <aside className="gift-warehouse"><h2>Almacén</h2><p>Añade <strong>{state.round.giftsToAdd}</strong> regalos</p><GiftButton onLoad={addGift} disabled={readyToAnswer} /></aside>
-        <section className="sleigh-task"><p className="sleigh-equation">{state.round.initialGifts} + {state.round.giftsToAdd} = ?</p><p className="sleigh-instruction">{readyToAnswer ? '¡Ahora elige el resultado!' : 'Toca o arrastra los regalos al trineo.'}</p><SleighDrop loaded={state.loadedGifts} total={loadedTotal}>{allGifts.map((_, index) => <img className="gift-box" src={`christmas/gift-${index % 3 === 0 ? 'red' : index % 3 === 1 ? 'green' : 'blue'}.svg`} alt="" key={index} />)}</SleighDrop></section>
+        <aside className="gift-warehouse"><h2>Almacén</h2><GiftButton onLoad={addGift} disabled={readyToAnswer} /></aside>
+        <section className="sleigh-task"><p className="sleigh-equation">{state.round.initialGifts} + {state.round.giftsToAdd} = ?</p><p className="sleigh-instruction">{readyToAnswer ? '¡Ahora elige el resultado!' : 'Arrastra el regalo del almacén al trineo.'}</p><SleighDrop loaded={state.loadedGifts} total={loadedTotal}>{allGifts.map((_, index) => <img className="gift-box" src={`christmas/gift-${index % 3 === 0 ? 'red' : index % 3 === 1 ? 'green' : 'blue'}.svg`} alt="Regalo" key={index} />)}</SleighDrop></section>
       </section>
     </DndContext>
     <section className="sleigh-answer-area" aria-label="Elegir el resultado">
-      <p className="sleigh-feedback" role="status">{correctAnswer !== null ? '¡Correcto! El trineo está listo.' : ''}</p>
+      <p className="sleigh-feedback" role="status">{correctAnswer !== null ? '¡Correcto! El trineo está listo.' : wrongAnswer !== null ? 'Inténtalo de nuevo.' : ''}</p>
       <div className="sleigh-options" role="group" aria-label="Resultados posibles">{state.round.options.map((option) => <button key={option} disabled={!readyToAnswer || correctAnswer !== null} className={`${wrongAnswer === option ? 'wrong' : ''} ${correctAnswer === option ? 'correct' : ''}`} onClick={() => checkAnswer(option)}>{option}</button>)}</div>
     </section>
     {settings && <Modal title="Configuración" onClose={() => setSettings(false)}><p>Elige el nivel de dificultad. La partida comenzará de nuevo.</p><div className="difficulty-options" role="group" aria-label="Nivel de dificultad">

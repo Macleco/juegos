@@ -40,6 +40,24 @@ describe('classroom UI primitives', () => {
     expect(screen.getByRole('dialog', { name: /muy bien/i })).toBeInTheDocument()
   })
 
+  it('moves focus into the dialog, traps Tab, closes with Escape and restores focus', () => {
+    const onClose = vi.fn()
+    const { rerender } = render(<button>Abrir</button>)
+    const opener = screen.getByRole('button', { name: 'Abrir' })
+    opener.focus()
+    rerender(<><button>Abrir</button><Modal title="Configuración" onClose={onClose}><button>Guardar</button></Modal></>)
+    const close = screen.getByRole('button', { name: 'Cerrar' })
+    const save = screen.getByRole('button', { name: 'Guardar' })
+    expect(close).toHaveFocus()
+    save.focus()
+    fireEvent.keyDown(document, { key: 'Tab' })
+    expect(close).toHaveFocus()
+    fireEvent.keyDown(document, { key: 'Escape' })
+    expect(onClose).toHaveBeenCalledOnce()
+    rerender(<button>Abrir</button>)
+    expect(screen.getByRole('button', { name: 'Abrir' })).toHaveFocus()
+  })
+
   it('keeps the message and action in a separate, spaced dialog content area', () => {
     const styles = readFileSync(resolve(process.cwd(), 'src/styles/index.css'), 'utf8')
 
