@@ -15,9 +15,27 @@ import { createRoundForValues } from './game-state'
 
 describe('SleighSumsGame', () => {
   afterEach(() => vi.useRealTimers())
+  it('offers difficulty in settings and restarts with the chosen level', () => {
+    const makeRound = vi.fn(() => createRoundForValues(3, 2, 5))
+    render(<SleighSumsGame createRound={makeRound} />)
+    expect(screen.getByText('3 + 2 = ?')).toBeInTheDocument()
+    expect(makeRound).toHaveBeenLastCalledWith('medium')
+    expect(screen.queryByRole('button', { name: /empezar a jugar/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('group', { name: /nivel de dificultad/i })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /fácil/i })).not.toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /añadir un regalo/i }))
+    fireEvent.click(screen.getByRole('button', { name: /configuración/i }))
+    const settings = screen.getByRole('dialog', { name: /configuración/i })
+    expect(within(settings).getByRole('button', { name: /medio/i })).toHaveAttribute('aria-pressed', 'true')
+    fireEvent.click(within(settings).getByRole('button', { name: /difícil/i }))
+    expect(makeRound).toHaveBeenLastCalledWith('hard')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(screen.getByText('Reto 1 de 5 · Nivel difícil')).toBeInTheDocument()
+    expect(screen.getByRole('region', { name: 'Trineo' }).querySelectorAll('.gift-box')).toHaveLength(3)
+  })
+
   it('loads gifts by touch before enabling exactly three results', () => {
     render(<SleighSumsGame createRound={() => createRoundForValues(3, 2, 5)} />)
-    fireEvent.click(screen.getByRole('button', { name: /empezar a jugar/i }))
     expect(screen.getByText('3 + 2 = ?')).toBeInTheDocument()
     const answers = within(screen.getByRole('group', { name: /resultados posibles/i })).getAllByRole('button')
     expect(answers).toHaveLength(3)
@@ -30,7 +48,6 @@ describe('SleighSumsGame', () => {
   it('keeps the round after a wrong result and advances after the right one', () => {
     vi.useFakeTimers()
     render(<SleighSumsGame createRound={() => createRoundForValues(3, 2, 5)} />)
-    fireEvent.click(screen.getByRole('button', { name: /empezar a jugar/i }))
     fireEvent.click(screen.getByRole('button', { name: /añadir un regalo/i }))
     fireEvent.click(screen.getByRole('button', { name: /añadir un regalo/i }))
     fireEvent.click(screen.getByRole('button', { name: '4' }))
@@ -38,12 +55,11 @@ describe('SleighSumsGame', () => {
     fireEvent.click(screen.getByRole('button', { name: '5' }))
     expect(screen.getByText(/¡correcto! el trineo está listo/i)).toBeInTheDocument()
     act(() => vi.advanceTimersByTime(700))
-    expect(screen.getByText('Reto 2 de 5 · Nivel fácil')).toBeInTheDocument()
+    expect(screen.getByText('Reto 2 de 5 · Nivel medio')).toBeInTheDocument()
   })
 
   it('loads a gift when it is dropped over the sleigh', () => {
     render(<SleighSumsGame createRound={() => createRoundForValues(3, 2, 5)} />)
-    fireEvent.click(screen.getByRole('button', { name: /empezar a jugar/i }))
     fireEvent.click(screen.getByRole('button', { name: /soltar regalo en el trineo/i }))
     const sleigh = screen.getByRole('region', { name: 'Trineo' })
     expect(sleigh.querySelectorAll('.gift-box')).toHaveLength(4)

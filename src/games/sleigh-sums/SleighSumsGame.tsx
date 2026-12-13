@@ -40,9 +40,8 @@ interface SleighSumsGameProps {
 }
 
 export function SleighSumsGame({ onHome = () => {}, onChristmasGames = () => {}, createRound: makeRound = createRound }: SleighSumsGameProps) {
-  const [level, setLevel] = useState<SleighLevel>('easy')
-  const [started, setStarted] = useState(false)
-  const [state, setState] = useState(() => createGameState(makeRound('easy')))
+  const [level, setLevel] = useState<SleighLevel>('medium')
+  const [state, setState] = useState(() => createGameState(makeRound('medium')))
   const [roundIndex, setRoundIndex] = useState(1)
   const [settings, setSettings] = useState(false)
   const [celebrate, setCelebrate] = useState(false)
@@ -58,7 +57,7 @@ export function SleighSumsGame({ onHome = () => {}, onChristmasGames = () => {},
     setLevel(selectedLevel)
     setState(createGameState(makeRound(selectedLevel)))
     setRoundIndex(1)
-    setStarted(true)
+    setSettings(false)
     setCelebrate(false)
     setWrongAnswer(null)
     setCorrectAnswer(null)
@@ -83,18 +82,6 @@ export function SleighSumsGame({ onHome = () => {}, onChristmasGames = () => {},
     }, CORRECT_FEEDBACK_DURATION)
   }
 
-  if (!started) return <main className="sleigh-cover" style={{ backgroundImage: 'url(christmas/workshop-snow.webp)' }}>
-    <button className="menu-back-button" onClick={onChristmasGames}>← Navidad</button>
-    <section className="sleigh-cover-content" aria-labelledby="sleigh-game-title">
-      <img className="sleigh-cover-santa" src="christmas/santa-sleigh.webp" alt="Papá Noel con su trineo" />
-      <div className="sleigh-cover-copy"><h1 id="sleigh-game-title">El trineo de las sumas</h1><p>¡Ayuda a Papá Noel a cargar los regalos y resuelve las sumas!</p></div>
-      <div className="sleigh-level-picker" role="group" aria-label="Elige un nivel">
-        {(Object.keys(LEVEL_COPY) as SleighLevel[]).map((item) => <button key={item} className={level === item ? 'selected' : ''} onClick={() => setLevel(item)}><strong>{LEVEL_COPY[item].title}</strong><small>{LEVEL_COPY[item].detail}</small></button>)}
-      </div>
-      <button className="sleigh-start-button" onClick={() => start()}>¡Empezar a jugar!</button>
-    </section>
-  </main>
-
   const loadedTotal = state.round.initialGifts + state.loadedGifts
   const allGifts = Array.from({ length: loadedTotal })
   const readyToAnswer = state.loadedGifts === state.round.giftsToAdd
@@ -111,7 +98,9 @@ export function SleighSumsGame({ onHome = () => {}, onChristmasGames = () => {},
       <p className="sleigh-feedback" role="status">{correctAnswer !== null ? '¡Correcto! El trineo está listo.' : ''}</p>
       <div className="sleigh-options" role="group" aria-label="Resultados posibles">{state.round.options.map((option) => <button key={option} disabled={!readyToAnswer || correctAnswer !== null} className={`${wrongAnswer === option ? 'wrong' : ''} ${correctAnswer === option ? 'correct' : ''}`} onClick={() => checkAnswer(option)}>{option}</button>)}</div>
     </section>
-    {settings && <Modal title="Configuración" onClose={() => setSettings(false)}><p>Elige la dificultad antes de empezar una nueva partida.</p><button className="primary-button" onClick={() => { setSettings(false); setStarted(false) }}>Cambiar nivel</button></Modal>}
+    {settings && <Modal title="Configuración" onClose={() => setSettings(false)}><p>Elige el nivel de dificultad. La partida comenzará de nuevo.</p><div className="difficulty-options" role="group" aria-label="Nivel de dificultad">
+      {(Object.keys(LEVEL_COPY) as SleighLevel[]).map((item) => <button key={item} className={level === item ? 'selected' : ''} aria-pressed={level === item} onClick={() => start(item)}><strong>{LEVEL_COPY[item].title}</strong><small>{LEVEL_COPY[item].detail}</small></button>)}
+    </div></Modal>}
     {celebrate && <Modal title="¡Trineo preparado!" onClose={() => setCelebrate(false)}><p>¡Has ayudado a Papá Noel con todos los retos!</p><button className="primary-button" onClick={() => start()}>Jugar otra vez</button></Modal>}
   </main>
 }
