@@ -11,6 +11,17 @@ vi.mock('@dnd-kit/core', () => ({
 }))
 
 describe('El trineo de las restas', () => {
+  it('permite mover los regalos restantes sin retirarlos al completar la resta', () => {
+    render(<SleighSubtractionsGame createRound={() => createRoundForValues(3, 1, 3)} />)
+    fireEvent.click(screen.getByText('Soltar en almacén'))
+    const gifts = screen.getAllByRole('button', { name: /quitar un regalo/i })
+    expect(gifts).toHaveLength(2)
+    expect(gifts[0]).toBeEnabled()
+    fireEvent.click(screen.getByText('Soltar en almacén'))
+    fireEvent.click(gifts[0])
+    expect(screen.getByLabelText('Trineo').querySelectorAll('.gift-box')).toHaveLength(2)
+  })
+
   it('quita regalos solo al soltarlos en el almacén y permite corregir la respuesta', () => {
     render(<SleighSubtractionsGame createRound={() => createRoundForValues(2, 2, 3)} />)
     expect(screen.getByText('2 − 2 = ?')).toBeInTheDocument()
