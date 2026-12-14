@@ -28,14 +28,14 @@ function Zone({ signal, situations }: { signal: FriendshipSignal; situations: re
   </section>
 }
 
-export function FriendshipSignalsGame({ onHome = () => {} }: { onHome?: () => void }) {
+export function FriendshipSignalsGame({ onHome = () => {}, onFriendshipGames }: { onHome?: () => void; onFriendshipGames?: () => void }) {
   const [state, setState] = useState(() => createGameState(selectRound(FRIENDSHIP_SITUATIONS)))
   const [settings, setSettings] = useState(false); const [celebrate, setCelebrate] = useState(false); const [wrong, setWrong] = useState(false)
   const current = state.deck[0]; const total = state.deck.length + Object.values(state.classified).flat().length
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 8 } }))
   const restart = () => { setState(createGameState(selectRound(FRIENDSHIP_SITUATIONS))); setCelebrate(false); setSettings(false) }
   const classify = (target: FriendshipSignal) => { const result = classifyCurrentCard(state, target); if (!result.accepted) { setWrong(true); window.setTimeout(() => setWrong(false), 450); return }; setState(result.state); if (result.state.completed) window.setTimeout(() => setCelebrate(true), 350) }
-  return <main className="game-shell friendship-game"><GameHeader title="Señales de mis amistades" onHome={onHome} onRestart={restart} onSettings={() => setSettings(true)} />
+  return <main className="game-shell friendship-game"><GameHeader title="Señales de mis amistades" onHome={onHome} onDinosaurGames={onFriendshipGames} navigationLabel="Juegos de amistad" onRestart={restart} onSettings={() => setSettings(true)} />
     <DndContext sensors={sensors} onDragEnd={({ over }) => { if (over?.id === 'green' || over?.id === 'yellow' || over?.id === 'red') classify(over.id) }}>
       <div className="signal-zones"><Zone signal="green" situations={state.classified.green} /><Zone signal="yellow" situations={state.classified.yellow} /><Zone signal="red" situations={state.classified.red} /></div>
       <div className="game-bottom"><aside className="drag-instruction" aria-label="Instrucciones de juego"><Pointer aria-hidden="true" /><span>ARRASTRA<br />LA TARJETA</span></aside><section className="deck" aria-label="Mazo de situaciones"><div className="card-back back-one"/><div className="card-back back-two"/>{current && <div className={`deck-card ${wrong ? 'wrong' : ''}`}><Card situation={current} active /></div>}</section><ProgressIndicator current={total - state.deck.length} total={total} label="situaciones clasificadas" /></div>

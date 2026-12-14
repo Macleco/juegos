@@ -12,6 +12,7 @@ describe('App', () => {
     ['', 'Juegos interactivos'],
     ['#/dinosaur-games', 'Dinosaurios'],
     ['#/christmas-games', 'Navidad'],
+    ['#/friendship-games', 'Amistad'],
     ['#/dinosaur-diet', '¿Qué comía cada dinosaurio?'],
     ['#/dinosaur-name', '¿Cómo se llama el dinosaurio?'],
     ['#/jurassic-sums', 'Sumas jurásicas'],
@@ -50,7 +51,7 @@ describe('App', () => {
     expect(christmasButton.querySelector('img')).toHaveAttribute('src', 'logo_navidad.webp')
     const dinosaurButton = screen.getByRole('button', { name: /dinosaurios.*9 juegos para contar, leer y clasificar.*ver 9 juegos/i })
     expect(dinosaurButton.querySelector('img')).toHaveAttribute('src', 'logo_dinosaurios_no_texto.png')
-    const friendshipButton = screen.getByRole('button', { name: /amistad.*un juego para aprender a convivir.*jugar ahora/i })
+    const friendshipButton = screen.getByRole('button', { name: /amistad.*un juego para aprender a convivir.*ver juegos/i })
     expect(friendshipButton.querySelector('img')).toHaveAttribute('src', 'amistad_no_texto.png')
     expect(screen.getByText('DINOSAURIOS')).toBeInTheDocument()
     expect(screen.getByText('AMISTAD')).toBeInTheDocument()
@@ -219,12 +220,19 @@ describe('App', () => {
     expect(window.location.hash).toBe('#/dinosaur-games')
   })
 
-  it('opens the friendship signals game from the menu', () => {
+  it('opens the friendship category, starts its game and returns to the category', () => {
     render(<App />)
-
     fireEvent.click(screen.getByRole('button', { name: /amistad/i }))
-
+    expect(window.location.hash).toBe('#/friendship-games')
+    expect(screen.getByRole('heading', { name: 'Amistad' })).toBeInTheDocument()
+    const game = screen.getByRole('button', { name: /señales de mis amistades/i })
+    expect(game.querySelector('img')).toHaveAttribute('src', 'logo_senales_amistades.webp')
+    fireEvent.click(game)
     expect(screen.getByRole('heading', { name: /señales de mis amistades/i })).toBeInTheDocument()
     expect(window.location.hash).toBe('#/friendship-signals')
+    fireEvent.click(screen.getByRole('button', { name: 'Juegos de amistad' }))
+    expect(window.location.hash).toBe('#/friendship-games')
+    fireEvent.click(screen.getByRole('button', { name: /temáticas/i }))
+    expect(window.location.hash).toBe('')
   })
 })

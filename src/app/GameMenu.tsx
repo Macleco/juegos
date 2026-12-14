@@ -1,10 +1,10 @@
 interface GameMenuProps {
   onOpenChristmasGames: () => void
   onOpenDinosaurGames: () => void
-  onStartFriendshipSignals: () => void
+  onOpenFriendshipGames: () => void
 }
 
-export function GameMenu({ onOpenChristmasGames, onOpenDinosaurGames, onStartFriendshipSignals }: GameMenuProps) {
+export function GameMenu({ onOpenChristmasGames, onOpenDinosaurGames, onOpenFriendshipGames }: GameMenuProps) {
   return (
     <main className="game-menu">
       <header className="game-menu-header">
@@ -30,12 +30,12 @@ export function GameMenu({ onOpenChristmasGames, onOpenDinosaurGames, onStartFri
             <em>Ver 9 juegos</em>
           </span>
         </button>
-        <button className="theme-menu-card friendship-theme-card" onClick={onStartFriendshipSignals}>
+        <button className="theme-menu-card friendship-theme-card" onClick={onOpenFriendshipGames}>
           <img src="amistad_no_texto.png" alt="" />
           <span>
             <strong>AMISTAD</strong>
             <small>Un juego para aprender a convivir</small>
-            <em>Jugar ahora</em>
+            <em>Ver juegos</em>
           </span>
         </button>
       </section>

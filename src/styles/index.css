@@ -239,3 +239,6 @@ button { cursor: pointer; } .game-shell { min-height: 100vh; padding: 2.1vh 4vw;
 .gift-warehouse .warehouse-gift.dragging { z-index:10; }
 .gift-warehouse .warehouse-gift:not(.dragging) { transition:transform .25s ease-out; }
 @media(prefers-reduced-motion:reduce){.gift-warehouse .warehouse-gift:not(.dragging){transition:none}}
+.friendship-games-menu { background:linear-gradient(145deg,#fffaf0,#e7f8f0); }
+.friendship-games-list { width:min(100%,380px); grid-template-columns:1fr; }
+.friendship-game-card { border-color:#a7d8ff; box-shadow:0 10px 0 #a7d8ff,0 18px 30px #123d5620; }

@@ -14,12 +14,14 @@ import { SleighSumsGame } from '../games/sleigh-sums/SleighSumsGame'
 import { DinosaurGamesMenu } from './DinosaurGamesMenu'
 import { ChristmasGamesMenu } from './ChristmasGamesMenu'
 import { GameMenu } from './GameMenu'
+import { FriendshipGamesMenu } from './FriendshipGamesMenu'
 
 const DINOSAUR_DIET_HASH = '#/dinosaur-diet'
 const DINOSAUR_NAME_HASH = '#/dinosaur-name'
 const DINOSAUR_SUMS_HASH = '#/jurassic-sums'
 const JURASSIC_MEMORY_HASH = '#/jurassic-memory'
 const DINOSAUR_GAMES_HASH = '#/dinosaur-games'
+const FRIENDSHIP_GAMES_HASH = '#/friendship-games'
 const FRIENDSHIP_SIGNALS_HASH = '#/friendship-signals'
 const JURASSIC_SYLLABLES_HASH = '#/jurassic-syllables'
 const JURASSIC_LOST_LETTERS_HASH = '#/jurassic-lost-letters'
@@ -36,6 +38,7 @@ const PAGE_TITLES: Record<string, string> = {
   [DINOSAUR_SUMS_HASH]: 'Sumas jurásicas',
   [JURASSIC_MEMORY_HASH]: 'Memory Jurásico',
   [DINOSAUR_GAMES_HASH]: 'Dinosaurios',
+  [FRIENDSHIP_GAMES_HASH]: 'Amistad',
   [FRIENDSHIP_SIGNALS_HASH]: 'Señales de mis amistades',
   [JURASSIC_SYLLABLES_HASH]: 'Sílabas jurásicas',
   [JURASSIC_LOST_LETTERS_HASH]: 'Letras jurásicas',
@@ -96,6 +99,10 @@ export function App() {
     window.location.hash = JURASSIC_MEMORY_HASH
     setRoute(JURASSIC_MEMORY_HASH)
   }
+  const openFriendshipGames = () => {
+    window.location.hash = FRIENDSHIP_GAMES_HASH
+    setRoute(FRIENDSHIP_GAMES_HASH)
+  }
   const openFriendshipSignals = () => {
     window.location.hash = FRIENDSHIP_SIGNALS_HASH
     setRoute(FRIENDSHIP_SIGNALS_HASH)
@@ -140,6 +147,7 @@ export function App() {
   if (route === DINOSAUR_GAMES_HASH) {
     return <DinosaurGamesMenu onBack={returnToMenu} onStartDinosaurDiet={openDinosaurDiet} onStartDinosaurName={openDinosaurName} onStartJurassicSums={openJurassicSums} onStartJurassicMemory={openJurassicMemory} onStartJurassicSyllables={openJurassicSyllables} onStartJurassicLostLetters={openJurassicLostLetters} onStartMathEggs={openMathEggs} onStartJurassicSeries={openJurassicSeries} onStartDinosaurSizes={openDinosaurSizes} />
   }
-  if (route === FRIENDSHIP_SIGNALS_HASH) return <FriendshipSignalsGame onHome={returnToMenu} />
-  return <GameMenu onOpenChristmasGames={openChristmasGames} onOpenDinosaurGames={openDinosaurGames} onStartFriendshipSignals={openFriendshipSignals} />
+  if (route === FRIENDSHIP_GAMES_HASH) return <FriendshipGamesMenu onBack={returnToMenu} onStartFriendshipSignals={openFriendshipSignals} />
+  if (route === FRIENDSHIP_SIGNALS_HASH) return <FriendshipSignalsGame onHome={returnToMenu} onFriendshipGames={openFriendshipGames} />
+  return <GameMenu onOpenChristmasGames={openChristmasGames} onOpenDinosaurGames={openDinosaurGames} onOpenFriendshipGames={openFriendshipGames} />
 }
