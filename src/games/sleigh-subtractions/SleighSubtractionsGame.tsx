@@ -14,8 +14,8 @@ const LEVEL_COPY: Record<SleighLevel, { title: string; detail: string }> = {
   hard: { title: 'Difícil', detail: 'Restas hasta 10' },
 }
 
-function GiftButton({ onLoad, disabled }: { onLoad: () => void; disabled: boolean }) {
-  const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({ id: 'sleigh-gift', disabled })
+function GiftButton({ onLoad, disabled, index }: { onLoad: () => void; disabled: boolean; index: number }) {
+  const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({ id: `sleigh-gift-${index}`, disabled })
   const touch = useRef<{ id: number; x: number; y: number; moved: boolean } | null>(null)
   const ignoreClick = useRef(false)
   return <button ref={setNodeRef} className={`gift-box sleigh-gift warehouse-gift ${isDragging ? 'dragging' : ''}`} style={transform ? { transform: `translate3d(${transform.x}px, ${transform.y}px, 0)` } : undefined} disabled={disabled} aria-label="Quitar un regalo del trineo" {...listeners} {...attributes}
@@ -41,7 +41,7 @@ function GiftButton({ onLoad, disabled }: { onLoad: () => void; disabled: boolea
       ignoreClick.current = false
       onLoad()
     }}>
-    <img src="christmas/gift-green.svg" alt="" />
+    <img src={`christmas/gift-${index % 3 === 0 ? 'red' : index % 3 === 1 ? 'green' : 'blue'}.svg`} alt="" />
   </button>
 }
 
@@ -108,7 +108,7 @@ export function SleighSubtractionsGame({ onHome = () => {}, onChristmasGames = (
     <DndContext sensors={sensors} onDragEnd={({ over }) => { if (over?.id === 'warehouse') addGift() }}>
       <section className="sleigh-workspace" aria-label="Quitar regalos del trineo">
         <WarehouseDrop><p>Deja aquí los regalos</p><div className="removed-gifts">{Array.from({ length: state.removedGifts }, (_, index) => <img className="gift-box" src="christmas/gift-green.svg" alt="" key={index} />)}</div></WarehouseDrop>
-        <section className="sleigh-task"><p className="sleigh-equation">{state.round.initialGifts} − {state.round.giftsToRemove} = ?</p><p className="sleigh-instruction">{readyToAnswer ? '¡Ahora elige cuántos quedan!' : 'Arrastra un regalo del trineo al almacén o tócalo para quitarlo.'}</p><section className="sleigh-drop" aria-label="Trineo"><div className="sleigh-scene"><img className="sleigh-base" src="christmas/sleigh-open-platform.webp" alt="" /><div className="sleigh-gifts">{allGifts.map((_, index) => index === allGifts.length - 1 && !readyToAnswer ? <GiftButton key={index} onLoad={addGift} disabled={false} /> : <img className="gift-box" src={`christmas/gift-${index % 3 === 0 ? 'red' : index % 3 === 1 ? 'green' : 'blue'}.svg`} alt="Regalo" key={index} />)}</div></div></section></section>
+        <section className="sleigh-task"><p className="sleigh-equation">{state.round.initialGifts} − {state.round.giftsToRemove} = ?</p><p className="sleigh-instruction">{readyToAnswer ? '¡Ahora elige cuántos quedan!' : 'Arrastra un regalo del trineo al almacén o tócalo para quitarlo.'}</p><section className="sleigh-drop" aria-label="Trineo"><div className="sleigh-scene"><img className="sleigh-base" src="christmas/sleigh-open-platform.webp" alt="" /><div className="sleigh-gifts">{allGifts.map((_, index) => <GiftButton key={index} index={index} onLoad={addGift} disabled={readyToAnswer} />)}</div></div></section></section>
       </section>
     </DndContext>
     <section className="sleigh-answer-area" aria-label="Elegir el resultado">

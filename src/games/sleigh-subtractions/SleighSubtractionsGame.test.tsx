@@ -14,6 +14,7 @@ describe('El trineo de las restas', () => {
   it('quita regalos solo al soltarlos en el almacén y permite corregir la respuesta', () => {
     render(<SleighSubtractionsGame createRound={() => createRoundForValues(2, 2, 3)} />)
     expect(screen.getByText('2 − 2 = ?')).toBeInTheDocument()
+    expect(screen.getAllByRole('button', { name: /quitar un regalo/i })).toHaveLength(2)
     fireEvent.click(screen.getByText('Soltar fuera'))
     expect(screen.getByLabelText('Trineo').querySelectorAll('.gift-box')).toHaveLength(2)
     fireEvent.click(screen.getByText('Soltar en almacén'))

@@ -228,3 +228,7 @@ button { cursor: pointer; } .game-shell { min-height: 100vh; padding: 2.1vh 4vw;
 .removed-gifts .gift-box { width:100%; }
 .gift-warehouse.over { outline:5px solid #f1ba37; background:#fff3c7; }
 .sleigh-gifts .warehouse-gift { margin:0; }
+
+/* La animación de entrada no debe bloquear el desplazamiento del regalo. */
+.sleigh-gifts .sleigh-gift { animation:none; position:relative; }
+.sleigh-gifts .sleigh-gift.dragging { z-index:10; }
