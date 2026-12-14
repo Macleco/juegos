@@ -198,7 +198,8 @@ button { cursor: pointer; } .game-shell { min-height: 100vh; padding: 2.1vh 4vw;
 .christmas-theme-icon { padding:0; color:inherit; object-fit:contain; background:transparent; }
 .christmas-theme-card em { background:#e5f5ff; box-shadow:0 3px 0 #a7d8ff; }
 .christmas-games-menu { background:linear-gradient(145deg,#fffaf0,#e7f6ff); }
-.christmas-games-list { width:min(100%,380px); grid-template-columns:minmax(0,1fr); }
+.christmas-games-list { width:min(100%,780px); grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media(max-width:800px){.christmas-games-list{grid-template-columns:1fr; width:min(100%,380px)}}
 
 /* Give game instructions a steady background over the illustrated scene. */
 .sleigh-sums-game::before { background:#ffffff66; }
