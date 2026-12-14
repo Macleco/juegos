@@ -30,12 +30,33 @@ const CHRISTMAS_GAMES_HASH = '#/christmas-games'
 const SLEIGH_SUBTRACTIONS_HASH = '#/sleigh-subtractions'
 const SLEIGH_SUMS_HASH = '#/sleigh-sums'
 
+const PAGE_TITLES: Record<string, string> = {
+  [DINOSAUR_DIET_HASH]: '¿Qué comía cada dinosaurio?',
+  [DINOSAUR_NAME_HASH]: '¿Cómo se llama el dinosaurio?',
+  [DINOSAUR_SUMS_HASH]: 'Sumas jurásicas',
+  [JURASSIC_MEMORY_HASH]: 'Memory Jurásico',
+  [DINOSAUR_GAMES_HASH]: 'Dinosaurios',
+  [FRIENDSHIP_SIGNALS_HASH]: 'Señales de mis amistades',
+  [JURASSIC_SYLLABLES_HASH]: 'Sílabas jurásicas',
+  [JURASSIC_LOST_LETTERS_HASH]: 'Letras jurásicas',
+  [MATH_EGGS_HASH]: 'Huevos prehistóricos',
+  [JURASSIC_SERIES_HASH]: 'Series jurásicas',
+  [DINOSAUR_SIZES_HASH]: 'Tamaños jurásicos',
+  [CHRISTMAS_GAMES_HASH]: 'Navidad',
+  [SLEIGH_SUBTRACTIONS_HASH]: 'El trineo de las restas',
+  [SLEIGH_SUMS_HASH]: 'El trineo de las sumas',
+}
+
 function currentRoute() {
   return window.location.hash
 }
 
 export function App() {
   const [route, setRoute] = useState(currentRoute)
+
+  useEffect(() => {
+    document.title = PAGE_TITLES[route] ?? 'Juegos interactivos'
+  }, [route])
 
   useEffect(() => {
     const syncRoute = () => setRoute(currentRoute())

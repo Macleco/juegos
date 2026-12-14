@@ -8,6 +8,39 @@ describe('App', () => {
     window.history.replaceState(null, '', '/')
   })
 
+  it.each([
+    ['', 'Juegos interactivos'],
+    ['#/dinosaur-games', 'Dinosaurios'],
+    ['#/christmas-games', 'Navidad'],
+    ['#/dinosaur-diet', '¿Qué comía cada dinosaurio?'],
+    ['#/dinosaur-name', '¿Cómo se llama el dinosaurio?'],
+    ['#/jurassic-sums', 'Sumas jurásicas'],
+    ['#/jurassic-memory', 'Memory Jurásico'],
+    ['#/jurassic-syllables', 'Sílabas jurásicas'],
+    ['#/jurassic-lost-letters', 'Letras jurásicas'],
+    ['#/math-eggs', 'Huevos prehistóricos'],
+    ['#/jurassic-series', 'Series jurásicas'],
+    ['#/dinosaur-sizes', 'Tamaños jurásicos'],
+    ['#/sleigh-sums', 'El trineo de las sumas'],
+    ['#/sleigh-subtractions', 'El trineo de las restas'],
+    ['#/friendship-signals', 'Señales de mis amistades'],
+    ['#/desconocido', 'Juegos interactivos'],
+  ])('shows the correct browser title for %s', (hash, title) => {
+    window.history.replaceState(null, '', `/${hash}`)
+    render(<App />)
+    expect(document.title).toBe(title)
+  })
+
+  it('updates the browser title when navigating between pages', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /navidad/i }))
+    expect(document.title).toBe('Navidad')
+    fireEvent.click(screen.getByRole('button', { name: /el trineo de las sumas/i }))
+    expect(document.title).toBe('El trineo de las sumas')
+    fireEvent.click(screen.getByRole('button', { name: /inicio/i }))
+    expect(document.title).toBe('Juegos interactivos')
+  })
+
   it('shows the game menu at the root URL', () => {
     render(<App />)
 
