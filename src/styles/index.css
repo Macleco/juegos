@@ -232,3 +232,4 @@ button { cursor: pointer; } .game-shell { min-height: 100vh; padding: 2.1vh 4vw;
 /* La animación de entrada no debe bloquear el desplazamiento del regalo. */
 .sleigh-gifts .sleigh-gift { animation:none; position:relative; }
 .sleigh-gifts .sleigh-gift.dragging { z-index:10; }
+.sleigh-gifts .sleigh-gift:disabled { opacity:1; cursor:default; }
