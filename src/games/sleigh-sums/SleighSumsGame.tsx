@@ -10,8 +10,8 @@ const CORRECT_FEEDBACK_DURATION = 700
 
 const LEVEL_COPY: Record<SleighLevel, { title: string; detail: string }> = {
   easy: { title: 'Fácil', detail: 'Sumas hasta 5' },
-  medium: { title: 'Medio', detail: 'Sumas hasta 10' },
-  hard: { title: 'Difícil', detail: 'Sumas hasta 15' },
+  medium: { title: 'Medio', detail: 'Sumas hasta 15' },
+  hard: { title: 'Difícil', detail: 'Sumas hasta 25' },
 }
 
 function GiftButton({ onLoad, disabled }: { onLoad: () => void; disabled: boolean }) {
@@ -45,13 +45,12 @@ function GiftButton({ onLoad, disabled }: { onLoad: () => void; disabled: boolea
   </button>
 }
 
-function SleighDrop({ children, loaded, total }: { children: ReactNode; loaded: number; total: number }) {
+function SleighDrop({ children, loaded }: { children: ReactNode; loaded: number }) {
   const { setNodeRef, isOver } = useDroppable({ id: 'sleigh' })
-  const rows = Math.ceil(total / 5)
   return <section ref={setNodeRef} className={`sleigh-drop ${isOver ? 'over' : ''}`} aria-label="Trineo"> 
     <div className="sleigh-scene">
       <img className="sleigh-base" src="christmas/sleigh-open-platform.webp" alt="" />
-      <div className={`sleigh-gifts gifts-${rows}`}>{children}</div>
+      <div className="sleigh-gifts">{children}</div>
     </div>
     {loaded > 0 && <span className="sr-only">Has añadido {loaded} regalos</span>}
   </section>
@@ -115,7 +114,7 @@ export function SleighSumsGame({ onHome = () => {}, onChristmasGames = () => {},
     <DndContext sensors={sensors} onDragEnd={({ over }) => { if (over?.id === 'sleigh') addGift() }}>
       <section className="sleigh-workspace" aria-label="Cargar regalos en el trineo">
         <aside className="gift-warehouse"><h2>Almacén</h2><GiftButton onLoad={addGift} disabled={readyToAnswer} /></aside>
-        <section className="sleigh-task"><p className="sleigh-equation">{state.round.initialGifts} + {state.round.giftsToAdd} = ?</p><p className="sleigh-instruction">{readyToAnswer ? '¡Ahora elige el resultado!' : 'Arrastra el regalo del almacén al trineo.'}</p><SleighDrop loaded={state.loadedGifts} total={loadedTotal}>{allGifts.map((_, index) => <img className="gift-box" src={`christmas/gift-${index % 3 === 0 ? 'red' : index % 3 === 1 ? 'green' : 'blue'}.svg`} alt="Regalo" key={index} />)}</SleighDrop></section>
+        <section className="sleigh-task"><p className="sleigh-equation">{state.round.initialGifts} + {state.round.giftsToAdd} = ?</p><p className="sleigh-instruction">{readyToAnswer ? '¡Ahora elige el resultado!' : 'Arrastra el regalo del almacén al trineo.'}</p><SleighDrop loaded={state.loadedGifts}>{allGifts.map((_, index) => <img className="gift-box" src={`christmas/gift-${index % 3 === 0 ? 'red' : index % 3 === 1 ? 'green' : 'blue'}.svg`} alt="Regalo" key={index} />)}</SleighDrop></section>
       </section>
     </DndContext>
     <section className="sleigh-answer-area" aria-label="Elegir el resultado">

@@ -1,8 +1,19 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
-import { answerTotal, createGameState, createRoundForValues, loadGift } from './game-state'
+import { answerTotal, createGameState, createRound, createRoundForValues, loadGift } from './game-state'
 
 describe('sleigh sums game state', () => {
+  it('reaches the maximum total for each level', () => {
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0.999999)
+    try {
+      expect(createRound('easy').total).toBe(5)
+      expect(createRound('medium').total).toBe(15)
+      expect(createRound('hard').total).toBe(25)
+    } finally {
+      random.mockRestore()
+    }
+  })
+
   it('creates a valid addition with three answer choices', () => {
     const round = createRoundForValues(3, 2, 5)
     expect(round.total).toBe(5)

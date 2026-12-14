@@ -20,7 +20,7 @@ export interface SleighAnswerResult {
   state: SleighState
 }
 
-const LEVEL_MAXIMUM: Record<SleighLevel, number> = { easy: 5, medium: 10, hard: 15 }
+const LEVEL_MAXIMUM: Record<SleighLevel, number> = { easy: 5, medium: 15, hard: 25 }
 
 function shuffle<T>(values: readonly T[]): T[] {
   const result = [...values]

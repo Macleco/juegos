@@ -209,8 +209,8 @@ button { cursor: pointer; } .game-shell { min-height: 100vh; padding: 2.1vh 4vw;
 .sleigh-options button.correct:disabled { opacity:1; }
 
 /* The packages fill their cells so adjacent rows read as a stack. */
-.sleigh-gifts { gap:0; }
-.sleigh-gifts .gift-box { width:100%; }
+.sleigh-gifts { left:10%; width:80%; display:flex; flex-wrap:wrap-reverse; gap:0; }
+.sleigh-gifts .gift-box { width:calc(100% / 9); }
 @media (max-width:800px) {
   .sleigh-sums-game .game-header { grid-template-columns:1fr 1fr; gap:.5rem; }
   .sleigh-sums-game .game-header h1 { grid-column:1 / -1; grid-row:1; font-size:clamp(1.15rem,5vw,1.7rem); padding:.4em .6em; }
