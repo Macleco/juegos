@@ -18,7 +18,7 @@ export function ChristmasGamesMenu({ onBack, onStartSleighSums, onStartSleighSub
           <span><strong>El trineo de las sumas</strong><small>Ayuda a Papá Noel a cargar regalos y practica las sumas.</small></span>
         </button>
         <button className="game-menu-card dinosaur-game-card" onClick={onStartSleighSubtractions}>
-          <img src="logo_trineo_sumas.webp" alt="" />
+          <img src="logo_trineo_restas.png" alt="" />
           <span><strong>El trineo de las restas</strong><small>Ayuda a Papá Noel a quitar regalos y practica las restas.</small></span>
         </button>
       </section>

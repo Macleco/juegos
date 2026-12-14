@@ -34,6 +34,7 @@ describe('App', () => {
     expect(screen.getByRole('heading', { name: /elige un juego/i })).toBeInTheDocument()
     const sleighSumsButton = screen.getByRole('button', { name: /el trineo de las sumas/i })
     expect(sleighSumsButton.querySelector('img')).toHaveAttribute('src', 'logo_trineo_sumas.webp')
+    expect(screen.getByRole('button', { name: /el trineo de las restas/i }).querySelector('img')).toHaveAttribute('src', 'logo_trineo_restas.png')
     expect(window.location.hash).toBe('#/christmas-games')
 
     fireEvent.click(screen.getByRole('button', { name: /temáticas/i }))
