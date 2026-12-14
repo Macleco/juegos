@@ -221,3 +221,9 @@ button { cursor: pointer; } .game-shell { min-height: 100vh; padding: 2.1vh 4vw;
   .sleigh-sums-game .sleigh-instruction { max-width:100%; }
   .sleigh-sums-game .sleigh-options { grid-template-columns:repeat(3,minmax(0,1fr)); gap:.5rem; }
 }
+
+/* Regalos retirados en el juego de restas. */
+.removed-gifts { width:100%; margin-top:1rem; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:.25rem; }
+.removed-gifts .gift-box { width:100%; }
+.gift-warehouse.over { outline:5px solid #f1ba37; background:#fff3c7; }
+.sleigh-gifts .warehouse-gift { margin:0; }

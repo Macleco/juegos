@@ -42,6 +42,16 @@ describe('App', () => {
     expect(window.location.hash).toBe('')
   })
 
+  it('opens the subtraction game from Christmas and returns to its menu', () => {
+    render(<App />)
+    fireEvent.click(screen.getByRole('button', { name: /navidad/i }))
+    fireEvent.click(screen.getByRole('button', { name: /el trineo de las restas/i }))
+    expect(window.location.hash).toBe('#/sleigh-subtractions')
+    expect(screen.getByText('El trineo de las restas')).toBeInTheDocument()
+    fireEvent.click(screen.getByRole('button', { name: /juegos de navidad/i }))
+    expect(window.location.hash).toBe('#/christmas-games')
+  })
+
   it('opens the dinosaur game list before starting its game', () => {
     render(<App />)
 

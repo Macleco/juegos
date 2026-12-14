@@ -9,6 +9,7 @@ import { JurassicLostLettersGame } from '../games/jurassic-lost-letters/Jurassic
 import { MathEggsGame } from '../games/math-eggs/MathEggsGame'
 import { JurassicSeriesGame } from '../games/jurassic-series/JurassicSeriesGame'
 import { DinosaurSizesGame } from '../games/dinosaur-sizes/DinosaurSizesGame'
+import { SleighSubtractionsGame } from '../games/sleigh-subtractions/SleighSubtractionsGame'
 import { SleighSumsGame } from '../games/sleigh-sums/SleighSumsGame'
 import { DinosaurGamesMenu } from './DinosaurGamesMenu'
 import { ChristmasGamesMenu } from './ChristmasGamesMenu'
@@ -26,6 +27,7 @@ const MATH_EGGS_HASH = '#/math-eggs'
 const JURASSIC_SERIES_HASH = '#/jurassic-series'
 const DINOSAUR_SIZES_HASH = '#/dinosaur-sizes'
 const CHRISTMAS_GAMES_HASH = '#/christmas-games'
+const SLEIGH_SUBTRACTIONS_HASH = '#/sleigh-subtractions'
 const SLEIGH_SUMS_HASH = '#/sleigh-sums'
 
 function currentRoute() {
@@ -48,6 +50,10 @@ export function App() {
   const openChristmasGames = () => {
     window.location.hash = CHRISTMAS_GAMES_HASH
     setRoute(CHRISTMAS_GAMES_HASH)
+  }
+  const openSleighSubtractions = () => {
+    window.location.hash = SLEIGH_SUBTRACTIONS_HASH
+    setRoute(SLEIGH_SUBTRACTIONS_HASH)
   }
   const openSleighSums = () => {
     window.location.hash = SLEIGH_SUMS_HASH
@@ -107,8 +113,9 @@ export function App() {
   if (route === MATH_EGGS_HASH) return <MathEggsGame onHome={returnToMenu} onDinosaurGames={openDinosaurGames} />
   if (route === JURASSIC_SERIES_HASH) return <JurassicSeriesGame onHome={returnToMenu} onDinosaurGames={openDinosaurGames} />
   if (route === DINOSAUR_SIZES_HASH) return <DinosaurSizesGame onHome={returnToMenu} onDinosaurGames={openDinosaurGames} />
+  if (route === SLEIGH_SUBTRACTIONS_HASH) return <SleighSubtractionsGame onHome={returnToMenu} onChristmasGames={openChristmasGames} />
   if (route === SLEIGH_SUMS_HASH) return <SleighSumsGame onHome={returnToMenu} onChristmasGames={openChristmasGames} />
-  if (route === CHRISTMAS_GAMES_HASH) return <ChristmasGamesMenu onBack={returnToMenu} onStartSleighSums={openSleighSums} />
+  if (route === CHRISTMAS_GAMES_HASH) return <ChristmasGamesMenu onBack={returnToMenu} onStartSleighSums={openSleighSums} onStartSleighSubtractions={openSleighSubtractions} />
   if (route === DINOSAUR_GAMES_HASH) {
     return <DinosaurGamesMenu onBack={returnToMenu} onStartDinosaurDiet={openDinosaurDiet} onStartDinosaurName={openDinosaurName} onStartJurassicSums={openJurassicSums} onStartJurassicMemory={openJurassicMemory} onStartJurassicSyllables={openJurassicSyllables} onStartJurassicLostLetters={openJurassicLostLetters} onStartMathEggs={openMathEggs} onStartJurassicSeries={openJurassicSeries} onStartDinosaurSizes={openDinosaurSizes} />
   }
