@@ -14,11 +14,11 @@ const LEVEL_COPY: Record<SleighLevel, { title: string; detail: string }> = {
   hard: { title: 'Difícil', detail: 'Sumas hasta 25' },
 }
 
-function GiftButton({ onLoad, disabled }: { onLoad: () => void; disabled: boolean }) {
-  const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({ id: 'warehouse-gift', disabled })
+function GiftButton({ onLoad }: { onLoad: () => void }) {
+  const { attributes, listeners, setNodeRef, transform, isDragging } = useDraggable({ id: 'warehouse-gift' })
   const touch = useRef<{ id: number; x: number; y: number; moved: boolean } | null>(null)
   const ignoreClick = useRef(false)
-  return <button ref={setNodeRef} className={`sleigh-gift warehouse-gift ${isDragging ? 'dragging' : ''}`} style={transform ? { transform: `translate3d(${transform.x}px, ${transform.y}px, 0)` } : undefined} disabled={disabled} aria-label="Añadir un regalo al trineo" {...listeners} {...attributes}
+  return <button ref={setNodeRef} className={`sleigh-gift warehouse-gift ${isDragging ? 'dragging' : ''}`} style={transform ? { transform: `translate3d(${transform.x}px, ${transform.y}px, 0)` } : undefined} aria-label="Añadir un regalo al trineo" {...listeners} {...attributes}
     onPointerDownCapture={(event) => {
       ignoreClick.current = false
       if (event.pointerType === 'touch' || event.pointerType === 'pen') touch.current = { id: event.pointerId, x: event.clientX, y: event.clientY, moved: false }
@@ -113,7 +113,7 @@ export function SleighSumsGame({ onHome = () => {}, onChristmasGames = () => {},
     <p className="sleigh-progress">Reto {roundIndex} de {ROUNDS_PER_GAME} · Nivel {LEVEL_COPY[level].title.toLowerCase()}</p>
     <DndContext sensors={sensors} onDragEnd={({ over }) => { if (over?.id === 'sleigh') addGift() }}>
       <section className="sleigh-workspace" aria-label="Cargar regalos en el trineo">
-        <aside className="gift-warehouse"><h2>Almacén</h2><GiftButton onLoad={addGift} disabled={readyToAnswer} /></aside>
+        <aside className="gift-warehouse"><h2>Almacén</h2><GiftButton onLoad={addGift} /></aside>
         <section className="sleigh-task"><p className="sleigh-equation">{state.round.initialGifts} + {state.round.giftsToAdd} = ?</p><p className="sleigh-instruction">{readyToAnswer ? '¡Ahora elige el resultado!' : 'Arrastra el regalo del almacén al trineo.'}</p><SleighDrop loaded={state.loadedGifts}>{allGifts.map((_, index) => <img className="gift-box" src={`christmas/gift-${index % 3 === 0 ? 'red' : index % 3 === 1 ? 'green' : 'blue'}.svg`} alt="Regalo" key={index} />)}</SleighDrop></section>
       </section>
     </DndContext>

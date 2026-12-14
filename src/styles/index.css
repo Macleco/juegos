@@ -234,3 +234,8 @@ button { cursor: pointer; } .game-shell { min-height: 100vh; padding: 2.1vh 4vw;
 .sleigh-gifts .sleigh-gift.dragging { z-index:10; }
 .sleigh-gifts .sleigh-gift:not(.dragging) { transition:transform .25s ease-out; }
 @media(prefers-reduced-motion:reduce){.sleigh-gifts .sleigh-gift:not(.dragging){transition:none}}
+
+.gift-warehouse .warehouse-gift { position:relative; }
+.gift-warehouse .warehouse-gift.dragging { z-index:10; }
+.gift-warehouse .warehouse-gift:not(.dragging) { transition:transform .25s ease-out; }
+@media(prefers-reduced-motion:reduce){.gift-warehouse .warehouse-gift:not(.dragging){transition:none}}
