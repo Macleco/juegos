@@ -14,7 +14,7 @@ export function ChristmasGamesMenu({ onStartChristmasWords, onBack, onStartSleig
         <h2>Elige un juego</h2>
       </header>
       <section className="dinosaur-games-list christmas-games-list" aria-label="Juegos de Navidad">
-        <button className="game-menu-card dinosaur-game-card" onClick={onStartChristmasWords}><img src="christmas-words/galleta.webp" alt="" /><span><strong>Palabras Navideñas</strong><small>Relaciona cada palabra con su imagen.</small></span></button>
+        <button className="game-menu-card dinosaur-game-card" onClick={onStartChristmasWords}><img src="logo_palabras_navidenas.webp" alt="" /><span><strong>Palabras Navideñas</strong><small>Relaciona cada palabra con su imagen.</small></span></button>
         <button className="game-menu-card dinosaur-game-card" onClick={onStartSleighSums}>
           <img src="logo_trineo_sumas.webp" alt="" />
           <span><strong>El trineo de las sumas</strong><small>Ayuda a Papá Noel a cargar regalos y practica las sumas.</small></span>
