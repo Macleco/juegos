@@ -2,11 +2,17 @@ import { act, fireEvent, render, screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { ChristmasIntruderGame } from './ChristmasIntruderGame'
 
+function loadImages() {
+  const grid = screen.getByRole('region', { name: 'Busca el intruso' })
+  grid.querySelectorAll('img').forEach(image => fireEvent.load(image))
+}
+
 describe('El intruso navideño', () => {
   it('lets the player retry an incorrect answer and advances on the intruder', () => {
     vi.spyOn(Math, 'random').mockReturnValue(0)
     render(<ChristmasIntruderGame onHome={() => {}} onChristmasGames={() => {}} />)
     const grid = screen.getByRole('region', { name: 'Busca el intruso' })
+    loadImages()
     const cards = within(grid).getAllByRole('button')
     expect(cards).toHaveLength(4)
     expect(grid.querySelectorAll('.intruder-detail')).toHaveLength(0)
@@ -51,6 +57,7 @@ it('shows feedback again when the same incorrect image is tapped twice', () => {
   vi.useFakeTimers()
   vi.spyOn(Math, 'random').mockReturnValue(0)
   render(<ChristmasIntruderGame onHome={() => {}} onChristmasGames={() => {}} />)
+  loadImages()
   const card = screen.getByRole('button', { name: 'Imagen 2' })
   fireEvent.click(card)
   expect(within(card).getByText('✕')).toBeInTheDocument()
@@ -69,15 +76,18 @@ it('shows feedback again when the same incorrect image is tapped twice', () => {
   vi.spyOn(Math, 'random').mockReturnValue(0.999)
   render(<ChristmasIntruderGame onHome={() => {}} onChristmasGames={() => {}} />)
   const cards = () => within(screen.getByRole('region', { name: 'Busca el intruso' })).getAllByRole('button')
+  loadImages()
   expect(cards()).toHaveLength(4)
   expect(cards()[3].querySelector('img')?.getAttribute('src')).toContain('christmas-intruder/')
   fireEvent.click(screen.getByRole('button', { name: 'Configuración' }))
   expect(screen.getByRole('button', { name: /medio/i })).toHaveAttribute('aria-pressed', 'true')
   fireEvent.click(screen.getByRole('button', { name: /fácil/i }))
+  loadImages()
   expect(cards()).toHaveLength(3)
   expect(cards()[2].querySelector('img')?.getAttribute('src')).toContain('christmas-intruder/')
   fireEvent.click(cards()[2])
   fireEvent.click(screen.getByRole('button', { name: 'Siguiente' }))
+  loadImages()
   expect(screen.getByText('1 / 10')).toBeInTheDocument()
   expect(cards()).toHaveLength(3)
   expect(cards()[2].querySelector('img')?.getAttribute('src')).toContain('christmas-intruder/')
@@ -86,5 +96,36 @@ it('shows feedback again when the same incorrect image is tapped twice', () => {
   expect(cards()).toHaveLength(5)
   expect(screen.getByText('0 / 10')).toBeInTheDocument()
   expect(cards()[4].querySelector('img')?.getAttribute('src')).toContain('christmas-intruder/')
+  vi.restoreAllMocks()
+})
+
+ it('reveals all cards together only after every image has loaded', () => {
+  vi.spyOn(Math, 'random').mockReturnValue(0)
+  render(<ChristmasIntruderGame onHome={() => {}} onChristmasGames={() => {}} />)
+  const grid = screen.getByRole('region', { name: 'Busca el intruso' })
+  const pictures = Array.from(grid.querySelectorAll('img'))
+  const cards = within(grid).getAllByRole('button')
+  expect(grid).toHaveAttribute('aria-busy', 'true')
+  expect(cards.every(card => card.hasAttribute('disabled'))).toBe(true)
+  pictures.slice(1).forEach(image => fireEvent.load(image))
+  expect(pictures.every(image => image.style.visibility === 'hidden')).toBe(true)
+  fireEvent.load(pictures[0])
+  expect(grid).toHaveAttribute('aria-busy', 'false')
+  expect(pictures.every(image => image.style.visibility === 'visible')).toBe(true)
+  expect(cards.every(card => !card.hasAttribute('disabled'))).toBe(true)
+  vi.restoreAllMocks()
+})
+
+it('offers a retry when an image fails to load', () => {
+  vi.spyOn(Math, 'random').mockReturnValue(0)
+  render(<ChristmasIntruderGame onHome={() => {}} onChristmasGames={() => {}} />)
+  const grid = screen.getByRole('region', { name: 'Busca el intruso' })
+  fireEvent.error(grid.querySelector('img')!)
+  expect(screen.getByRole('alert')).toHaveTextContent('No se han podido cargar las imágenes')
+  fireEvent.click(screen.getByRole('button', { name: /volver a intentar/i }))
+  expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+  loadImages()
+  expect(grid).toHaveAttribute('aria-busy', 'false')
+  expect(within(grid).getAllByRole('button').every(card => !card.hasAttribute('disabled'))).toBe(true)
   vi.restoreAllMocks()
 })
