@@ -52,7 +52,7 @@ export function ChristmasWordsGame({ onHome, onChristmasGames }: { onHome: () =>
   }
   const visibleWords = round.map(id => words.find(word => word.id === id)!)
   const current = words.find(w => w.id === state.pending[0])
-  return <main className="game-shell dinosaur-name-game christmas-words-game">
+  return <main className="game-shell dinosaur-name-game christmas-words-game" style={{ backgroundImage: 'linear-gradient(#ffffff80, #ffffff80), url(christmas/workshop-snow.webp)' }}>
     <GameHeader title="Palabras Navideñas" onHome={onHome} onDinosaurGames={onChristmasGames} navigationLabel="Juegos de Navidad" onRestart={restart} onSettings={() => setSettings(true)} />
     <DndContext sensors={sensors} onDragEnd={({ over }) => { if (typeof over?.id === 'string') match(over.id) }}>
       <section className="dinosaur-photo-grid christmas-word-grid" aria-label="Imágenes navideñas">{visibleWords.map(word => <Picture key={word.id} word={word} resolved={state.resolved.includes(word.id)} onMatch={match} />)}</section>
