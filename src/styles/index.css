@@ -297,3 +297,13 @@ button { cursor: pointer; } .game-shell { min-height: 100vh; padding: 2.1vh 4vw;
 .intruder-comparison img { display: block; width: min(100%, 38vh); aspect-ratio: 1; object-fit: cover; border: 4px solid white; border-radius: 18px; }
 .intruder-comparison figcaption { color: #123d56; font-size: clamp(1.05rem, 1.7vw, 1.5rem); font-weight: 900; }
 .modal:has(.intruder-comparison) > h2 { font-size: clamp(1.5rem, 2.4vw, 2rem); font-weight: 900; color: #176446; }
+
+@media (min-width: 701px) {
+  .intruder-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr); }
+  .intruder-grid-3 .intruder-card { grid-column: auto; height: auto; width: min(100%, 48vh); }
+  .intruder-grid-4 { width: min(100%, 100vh); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .intruder-grid-4 .intruder-card, .intruder-grid-4 .intruder-card:nth-child(4) { grid-column: auto; }
+}
+@media (max-width: 700px) {
+  .intruder-grid-3 .intruder-card, .intruder-grid-4 .intruder-card { flex-basis: calc((100% - 8px) / 2); }
+}
