@@ -1,3 +1,4 @@
+import { ChristmasWordsGame } from '../games/christmas-words/ChristmasWordsGame'
 import { useEffect, useState } from 'react'
 import { DinosaurDietGame } from '../games/dinosaur-diet/DinosaurDietGame'
 import { DinosaurNameGame } from '../games/dinosaur-name/DinosaurNameGame'
@@ -16,6 +17,7 @@ import { ChristmasGamesMenu } from './ChristmasGamesMenu'
 import { GameMenu } from './GameMenu'
 import { FriendshipGamesMenu } from './FriendshipGamesMenu'
 
+const CHRISTMAS_WORDS_HASH = '#/christmas-words'
 const DINOSAUR_DIET_HASH = '#/dinosaur-diet'
 const DINOSAUR_NAME_HASH = '#/dinosaur-name'
 const DINOSAUR_SUMS_HASH = '#/jurassic-sums'
@@ -33,6 +35,7 @@ const SLEIGH_SUBTRACTIONS_HASH = '#/sleigh-subtractions'
 const SLEIGH_SUMS_HASH = '#/sleigh-sums'
 
 const PAGE_TITLES: Record<string, string> = {
+  [CHRISTMAS_WORDS_HASH]: 'Palabras Navideñas',
   [DINOSAUR_DIET_HASH]: '¿Qué comía cada dinosaurio?',
   [DINOSAUR_NAME_HASH]: '¿Cómo se llama el dinosaurio?',
   [DINOSAUR_SUMS_HASH]: 'Sumas jurásicas',
@@ -132,6 +135,7 @@ export function App() {
     setRoute('')
   }
 
+  if (route === CHRISTMAS_WORDS_HASH) return <ChristmasWordsGame onHome={returnToMenu} onChristmasGames={openChristmasGames} />
   if (route === DINOSAUR_DIET_HASH) return <DinosaurDietGame onHome={returnToMenu} onDinosaurGames={openDinosaurGames} />
   if (route === DINOSAUR_NAME_HASH) return <DinosaurNameGame onHome={returnToMenu} onDinosaurGames={openDinosaurGames} />
   if (route === DINOSAUR_SUMS_HASH) return <JurassicSumsGame onHome={returnToMenu} onDinosaurGames={openDinosaurGames} />
@@ -143,7 +147,7 @@ export function App() {
   if (route === DINOSAUR_SIZES_HASH) return <DinosaurSizesGame onHome={returnToMenu} onDinosaurGames={openDinosaurGames} />
   if (route === SLEIGH_SUBTRACTIONS_HASH) return <SleighSubtractionsGame onHome={returnToMenu} onChristmasGames={openChristmasGames} />
   if (route === SLEIGH_SUMS_HASH) return <SleighSumsGame onHome={returnToMenu} onChristmasGames={openChristmasGames} />
-  if (route === CHRISTMAS_GAMES_HASH) return <ChristmasGamesMenu onBack={returnToMenu} onStartSleighSums={openSleighSums} onStartSleighSubtractions={openSleighSubtractions} />
+  if (route === CHRISTMAS_GAMES_HASH) return <ChristmasGamesMenu onStartChristmasWords={() => { window.location.hash = CHRISTMAS_WORDS_HASH; setRoute(CHRISTMAS_WORDS_HASH) }} onBack={returnToMenu} onStartSleighSums={openSleighSums} onStartSleighSubtractions={openSleighSubtractions} />
   if (route === DINOSAUR_GAMES_HASH) {
     return <DinosaurGamesMenu onBack={returnToMenu} onStartDinosaurDiet={openDinosaurDiet} onStartDinosaurName={openDinosaurName} onStartJurassicSums={openJurassicSums} onStartJurassicMemory={openJurassicMemory} onStartJurassicSyllables={openJurassicSyllables} onStartJurassicLostLetters={openJurassicLostLetters} onStartMathEggs={openMathEggs} onStartJurassicSeries={openJurassicSeries} onStartDinosaurSizes={openDinosaurSizes} />
   }
